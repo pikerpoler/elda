@@ -10,6 +10,25 @@ A modular, production-ready pipeline for processing physiological EEG (electroen
 - **Clean Code**: Follows Python best practices and PEP 8 standards
 - **Extensible**: Simple interface for adding new processing steps
 - **Production-Ready**: Error handling, logging, and validation
+- **Reproducible**: Pinned dependencies ensure identical runs across machines
+
+## 🚀 Quick Start
+
+**Want to run this pipeline immediately?** See **[HOW_TO_RUN.md](HOW_TO_RUN.md)** for step-by-step setup instructions.
+
+### Prerequisites
+
+- **Python 3.10+** (tested with Python 3.12.4)
+- See [.python-version](.python-version) for the exact version used in development
+
+### Reproducible Environment
+
+This project uses **pinned dependencies** to ensure reproducible runs:
+
+- **`requirements.in`** → **`requirements.txt`** (production dependencies with exact versions)
+- **`requirements-dev.in`** → **`requirements-dev.txt`** (development dependencies with exact versions)
+
+All dependencies are locked to tested versions. See [HOW_TO_RUN.md](HOW_TO_RUN.md) for complete setup instructions.
 
 ## Project Structure
 
@@ -41,7 +60,12 @@ elda/
 ├── main.py                              # Entry point script
 ├── setup.py                             # Package setup (setuptools)
 ├── pyproject.toml                       # Modern Python packaging
-├── requirements.txt                     # Development dependencies
+├── requirements.in                      # High-level dependencies
+├── requirements.txt                     # Pinned production dependencies
+├── requirements-dev.in                  # High-level dev dependencies
+├── requirements-dev.txt                 # Pinned dev dependencies
+├── .python-version                      # Python version specification
+├── HOW_TO_RUN.md                        # Setup and execution guide
 └── README.md                            # This file
 ```
 

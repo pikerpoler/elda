@@ -1,0 +1,14 @@
+# Development dependencies for EEG processing pipeline
+# Use pip-compile to generate pinned requirements-dev.txt:
+#   pip-compile requirements-dev.in
+
+# Constrain to versions compatible with production requirements
+-c requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Development tools (optional, uncomment if needed)
+# pip-tools  # Already installed to compile requirements
+
