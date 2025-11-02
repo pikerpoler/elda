@@ -32,7 +32,14 @@ def load_csv(filepath: Union[str, Path]) -> pd.DataFrame:
         raise FileNotFoundError(f"CSV file not found: {filepath}")
     
     try:
-        data = pd.read_csv(filepath)
+        # Try UTF-8 with BOM handling first
+        data = pd.read_csv(filepath, encoding='utf-8-sig')
+    except UnicodeDecodeError:
+        try:
+            # Fallback to Latin-1/ISO-8859-1 encoding
+            data = pd.read_csv(filepath, encoding='latin-1')
+        except Exception as e:
+            raise ValueError(f"Error reading CSV file {filepath}: {e}")
     except Exception as e:
         raise ValueError(f"Error reading CSV file {filepath}: {e}")
     
