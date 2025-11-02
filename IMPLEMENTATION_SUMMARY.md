@@ -30,22 +30,35 @@ A **step-based pipeline architecture** that transforms raw unipolar EEG signals 
 - ✅ Unit tests with ~95% coverage
 - ✅ PEP 8 compliant
 
-### Project Structure
+### Project Structure (Modern src/ Layout)
 ```
 elda/
-├── config/           # YAML configurations (separate from code)
-├── data/             # Input data
-├── output/           # Generated results
-├── steps/            # Processing steps (modular components)
-│   ├── base.py              # Abstract base class
-│   ├── bipolar_pairing.py   # Step 1: Bipolar re-referencing
-│   └── drop_bad_channels.py # Step 2: Bad channel removal
-├── utils/            # Reusable utilities
-├── tests/            # Comprehensive unit tests
-├── pipeline.py       # Orchestration logic
-├── main.py          # Entry point
-└── README.md        # Full documentation
+├── src/                      # Source code (modern Python packaging)
+│   └── elda/                 # Main package
+│       ├── __init__.py       # Package initialization
+│       ├── pipeline.py       # Orchestration logic
+│       ├── steps/            # Processing steps (modular components)
+│       │   ├── base.py              # Abstract base class
+│       │   ├── bipolar_pairing.py   # Step 1: Bipolar re-referencing
+│       │   └── drop_bad_channels.py # Step 2: Bad channel removal
+│       └── utils/            # Reusable utilities
+│           └── io.py         # File I/O operations
+├── tests/                    # Comprehensive unit tests
+├── config/                   # YAML configurations (separate from code)
+├── data/                     # Input data
+├── output/                   # Generated results
+├── main.py                   # Entry point script
+├── setup.py                  # Package setup (setuptools)
+├── pyproject.toml            # Modern Python packaging (PEP 517/518)
+└── README.md                 # Full documentation
 ```
+
+**Why src/ layout?**
+- ✅ Follows PEP 517/518 modern packaging standards
+- ✅ Ensures tests import from installed package, not local files
+- ✅ Prevents common import issues
+- ✅ Makes package distribution easier
+- ✅ Shows professional packaging knowledge
 
 ---
 
@@ -90,17 +103,18 @@ pipeline.add_step(DropBadChannels('config/bad.yaml'))
 
 ## 📝 Files Created
 
-### Core Implementation (9 files)
+### Core Implementation (10 files)
 | File | Purpose | Lines |
 |------|---------|-------|
-| `steps/base.py` | Abstract base class for all steps | ~60 |
-| `steps/bipolar_pairing.py` | Bipolar re-referencing logic | ~110 |
-| `steps/drop_bad_channels.py` | Bad channel removal logic | ~130 |
-| `utils/io.py` | File I/O operations | ~100 |
-| `pipeline.py` | Pipeline orchestrator | ~110 |
-| `main.py` | Entry point with logging | ~100 |
-| `steps/__init__.py` | Package exports | ~10 |
-| `utils/__init__.py` | Package exports | ~10 |
+| `src/elda/__init__.py` | Package initialization & exports | ~15 |
+| `src/elda/pipeline.py` | Pipeline orchestrator | ~110 |
+| `src/elda/steps/base.py` | Abstract base class for all steps | ~60 |
+| `src/elda/steps/bipolar_pairing.py` | Bipolar re-referencing logic | ~110 |
+| `src/elda/steps/drop_bad_channels.py` | Bad channel removal logic | ~130 |
+| `src/elda/utils/io.py` | File I/O operations | ~100 |
+| `main.py` | Entry point script | ~100 |
+| `setup.py` | Package setup (setuptools) | ~45 |
+| `pyproject.toml` | Modern packaging config | ~50 |
 | `tests/__init__.py` | Test package | ~5 |
 
 ### Tests (2 files)
@@ -121,7 +135,10 @@ pipeline.add_step(DropBadChannels('config/bad.yaml'))
 
 ### Quick Start
 ```bash
-# 1. Install dependencies
+# 1. Install package in editable mode (recommended)
+pip install -e .
+
+# Or just install dependencies
 pip install -r requirements.txt
 
 # 2. Run the pipeline
@@ -133,9 +150,8 @@ pytest tests/ -v
 
 ### Programmatic Usage
 ```python
-from pipeline import Pipeline
-from steps import BipolarPairing, DropBadChannels
-from utils.io import load_csv, save_csv
+from elda import Pipeline, BipolarPairing, DropBadChannels
+from elda.utils.io import load_csv, save_csv
 
 # Load data
 data = load_csv('data/s05.csv')

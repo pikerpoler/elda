@@ -9,9 +9,9 @@ import logging
 from pathlib import Path
 import sys
 
-from pipeline import Pipeline
-from steps import BipolarPairing, DropBadChannels
-from utils.io import load_csv, save_csv
+from elda.pipeline import Pipeline
+from elda.steps import BipolarPairing, DropBadChannels
+from elda.utils.io import load_csv, save_csv
 
 
 # Configure logging

@@ -1,0 +1,2 @@
+[console_scripts]
+elda-pipeline = main:main

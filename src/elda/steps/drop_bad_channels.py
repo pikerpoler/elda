@@ -11,7 +11,7 @@ import pandas as pd
 import logging
 
 from .base import BaseStep
-from utils.io import load_yaml
+from ..utils.io import load_yaml
 
 logger = logging.getLogger(__name__)
 

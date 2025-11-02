@@ -9,7 +9,7 @@ from typing import List
 import pandas as pd
 import logging
 
-from steps.base import BaseStep
+from .steps.base import BaseStep
 
 logger = logging.getLogger(__name__)
 

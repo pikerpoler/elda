@@ -6,7 +6,7 @@ Run this without dependencies to verify files are in place.
 from pathlib import Path
 
 def verify_structure():
-    """Verify that all required files exist."""
+    """Verify that all required files exist in the src/ layout."""
     base_dir = Path(__file__).parent
     
     required_files = [
@@ -17,14 +17,17 @@ def verify_structure():
         # Data
         "data/s05.csv",
         
-        # Code
-        "steps/__init__.py",
-        "steps/base.py",
-        "steps/bipolar_pairing.py",
-        "steps/drop_bad_channels.py",
-        "utils/__init__.py",
-        "utils/io.py",
-        "pipeline.py",
+        # Source code (modern src layout)
+        "src/elda/__init__.py",
+        "src/elda/pipeline.py",
+        "src/elda/steps/__init__.py",
+        "src/elda/steps/base.py",
+        "src/elda/steps/bipolar_pairing.py",
+        "src/elda/steps/drop_bad_channels.py",
+        "src/elda/utils/__init__.py",
+        "src/elda/utils/io.py",
+        
+        # Entry point
         "main.py",
         
         # Tests
@@ -32,8 +35,12 @@ def verify_structure():
         "tests/test_bipolar_pairing.py",
         "tests/test_drop_bad_channels.py",
         
-        # Documentation
+        # Packaging
+        "setup.py",
+        "pyproject.toml",
         "requirements.txt",
+        
+        # Documentation
         "README.md"
     ]
     
@@ -41,13 +48,15 @@ def verify_structure():
         "config",
         "data",
         "output",
-        "steps",
-        "utils",
+        "src",
+        "src/elda",
+        "src/elda/steps",
+        "src/elda/utils",
         "tests"
     ]
     
     print("=" * 60)
-    print("EEG Pipeline Structure Verification")
+    print("EEG Pipeline Structure Verification (src/ layout)")
     print("=" * 60)
     
     # Check directories
@@ -77,9 +86,10 @@ def verify_structure():
     print("\n" + "=" * 60)
     if all_dirs_ok and all_files_ok:
         print("✅ All files and directories are in place!")
+        print("\n🎯 Modern src/ layout structure confirmed!")
         print("\nNext steps:")
-        print("  1. Install dependencies: pip install -r requirements.txt")
-        print("  2. Run tests: pytest tests/")
+        print("  1. Install package: pip install -e .")
+        print("  2. Run tests: pytest tests/ -v")
         print("  3. Run pipeline: python main.py")
     else:
         print("❌ Some files or directories are missing!")

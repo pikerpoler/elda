@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import yaml
 
-from steps.bipolar_pairing import BipolarPairing
+from elda.steps.bipolar_pairing import BipolarPairing
 
 
 class TestBipolarPairing:

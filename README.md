@@ -15,6 +15,22 @@ A modular, production-ready pipeline for processing physiological EEG (electroen
 
 ```
 elda/
+├── src/                                 # Source code (modern src layout)
+│   └── elda/                            # Main package
+│       ├── __init__.py                  # Package initialization
+│       ├── pipeline.py                  # Pipeline orchestrator
+│       ├── steps/                       # Pipeline steps
+│       │   ├── __init__.py
+│       │   ├── base.py                  # Base step interface
+│       │   ├── bipolar_pairing.py       # Bipolar re-referencing
+│       │   └── drop_bad_channels.py     # Bad channel removal
+│       └── utils/                       # Utility functions
+│           ├── __init__.py
+│           └── io.py                    # File I/O operations
+├── tests/                               # Unit tests
+│   ├── __init__.py
+│   ├── test_bipolar_pairing.py
+│   └── test_drop_bad_channels.py
 ├── config/                              # Configuration files
 │   ├── montage_longitudinal_double_banana.yaml  # Bipolar montage definition
 │   └── bad_channels.yaml                # Bad channels to remove
@@ -22,36 +38,46 @@ elda/
 │   └── s05.csv                          # Raw unipolar EEG data
 ├── output/                              # Generated outputs
 │   └── s05_cleaned.csv                  # Processed bipolar data
-├── steps/                               # Pipeline steps
-│   ├── __init__.py
-│   ├── base.py                          # Base step interface
-│   ├── bipolar_pairing.py               # Bipolar re-referencing
-│   └── drop_bad_channels.py             # Bad channel removal
-├── utils/                               # Utility functions
-│   ├── __init__.py
-│   └── io.py                            # File I/O operations
-├── tests/                               # Unit tests
-│   ├── test_bipolar_pairing.py
-│   └── test_drop_bad_channels.py
-├── pipeline.py                          # Pipeline orchestrator
-├── main.py                              # Entry point
-├── requirements.txt                     # Dependencies
+├── main.py                              # Entry point script
+├── setup.py                             # Package setup (setuptools)
+├── pyproject.toml                       # Modern Python packaging
+├── requirements.txt                     # Development dependencies
 └── README.md                            # This file
 ```
 
 ## Installation
 
-1. **Clone or download this repository**
+### Option 1: Development Installation (Recommended)
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+Install the package in editable mode with development dependencies:
 
-3. **Verify installation:**
-   ```bash
-   python -c "import pandas, yaml; print('Dependencies installed successfully!')"
-   ```
+```bash
+# Install in editable mode with dependencies
+pip install -e .
+
+# Or install with development tools
+pip install -e ".[dev]"
+```
+
+This allows you to modify the code and see changes immediately without reinstalling.
+
+### Option 2: Standard Installation
+
+Install just the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Verify Installation
+
+```bash
+# Test the package imports
+python -c "from elda import Pipeline, BipolarPairing, DropBadChannels; print('✓ Package installed successfully!')"
+
+# Run tests
+pytest tests/ -v
+```
 
 ## Usage
 
@@ -72,9 +98,8 @@ This will:
 ### Using the Pipeline Programmatically
 
 ```python
-from pipeline import Pipeline
-from steps import BipolarPairing, DropBadChannels
-from utils.io import load_csv, save_csv
+from elda import Pipeline, BipolarPairing, DropBadChannels
+from elda.utils.io import load_csv, save_csv
 
 # Load data
 data = load_csv('data/s05.csv')
@@ -121,11 +146,11 @@ bad_channels:
 
 ### Creating a New Processing Step
 
-1. **Create a new file** in the `steps/` directory
+1. **Create a new file** in `src/elda/steps/` directory
 2. **Inherit from `BaseStep`** and implement required methods:
 
 ```python
-from steps.base import BaseStep
+from elda.steps.base import BaseStep
 import pandas as pd
 
 class MyCustomStep(BaseStep):
@@ -158,7 +183,8 @@ class MyCustomStep(BaseStep):
 3. **Add the step to your pipeline:**
 
 ```python
-from steps.my_custom_step import MyCustomStep
+from elda import Pipeline, BipolarPairing, DropBadChannels
+from elda.steps.my_custom_step import MyCustomStep
 
 pipeline = Pipeline()
 pipeline.add_step(BipolarPairing('config/montage.yaml'))
@@ -171,7 +197,7 @@ pipeline.add_step(DropBadChannels('config/bad_channels.yaml'))
 Here's an example of adding a bandpass filter step:
 
 ```python
-from steps.base import BaseStep
+from elda.steps.base import BaseStep
 import pandas as pd
 from scipy import signal
 

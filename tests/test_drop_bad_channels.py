@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import yaml
 
-from steps.drop_bad_channels import DropBadChannels
+from elda.steps.drop_bad_channels import DropBadChannels
 
 
 class TestDropBadChannels:
